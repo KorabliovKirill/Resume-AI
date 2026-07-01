@@ -167,19 +167,21 @@ resume-ai/
     cp .env.example .env
     ```
   Не забудь заполнить логины и пароли для локальной разработки
-  
+
 6. Заполни публичный и приватный JWT ключи:
-  Генерация пары ключей
-    ```bash
-    openssl ecparam -genkey -name prime256v1 -noout -out jwt_private.pem
-    openssl ec -in jwt_private.pem -pubout -out jwt_public.pem
-    ```
-  Кодирование ключей в base64
-    ```bash
-    base64 jwt_private.pem > jwt_private_base64.txt
-    base64 jwt_public.pem > jwt_public_base64.txt
-    ```
-    Их содержимое вставить в .env в одну строку
+
+  - Генерация пары ключей:
+      ```bash
+      openssl ecparam -genkey -name prime256v1 -noout -out jwt_private.pem
+      openssl ec -in jwt_private.pem -pubout -out jwt_public.pem
+      ```
+  - Кодирование ключей в base64:
+      ```bash
+      base64 jwt_private.pem > jwt_private_base64.txt
+      base64 jwt_public.pem > jwt_public_base64.txt
+      ```
+
+  Их содержимое вставить в .env в одну строку
 
 ## Используемые технологии
 | Категория | Инструменты |
