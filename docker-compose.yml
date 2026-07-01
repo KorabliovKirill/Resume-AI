@@ -1,0 +1,77 @@
+services:
+
+  user-db:
+    image: postgres:18-alpine
+    container_name: user-db
+    environment:
+      POSTGRES_USER: ${USER_DB_USER}
+      POSTGRES_PASSWORD: ${USER_DB_PASSWORD}
+      POSTGRES_DB: ${USER_DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - user-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${USER_DB_USER} -d ${USER_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+    
+  resume-db:
+    image: postgres:18-alpine
+    container_name: resume-db
+    environment:
+      POSTGRES_USER: ${RESUME_DB_USER}
+      POSTGRES_PASSWORD: ${RESUME_DB_PASSWORD}
+      POSTGRES_DB: ${RESUME_DB_NAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - resume-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${RESUME_DB_USER} -d ${RESUME_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+  rabbitmq:
+    image: rabbitmq:4.3.2-management-alpine
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    restart: always
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass "${REDIS_PASSWORD}"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+volumes:
+  user-data:
+  resume-data:
+  rabbitmq_data:
+  redis-data:
