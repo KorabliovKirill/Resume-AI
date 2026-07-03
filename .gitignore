@@ -2,3 +2,4 @@
 *.pem
 jwt_private_base64.txt
 jwt_public_base64.txt
+__pycache__
