@@ -14,9 +14,9 @@
 - ~~API: /register, /login.~~
 
 ## День 3: User Service – JWT
-- Генерация JWT (access токен).
-- Эндпоинт /profile (требует авторизации).
-- Middleware или зависимость для проверки токена.
+- ~~Генерация JWT (access токен).~~
+- ~~Эндпоинт /profile (требует авторизации).~~
+- ~~Middleware или зависимость для проверки токена.~~
 
 ## День 4: Resume Service – основы
 - Модели БД: Resume, Analysis.

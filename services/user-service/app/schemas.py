@@ -30,3 +30,9 @@ class UserCreateRead(UserRead):
 
 class UserLoginRead(UserRead):
     last_login: datetime
+    access_token: str
+    token_type: str = "bearer"
+
+
+class UserProfileRead(UserCreateRead):
+    last_login: datetime | None
